@@ -1,0 +1,3 @@
+data/optdigits.tra -text
+data/optdigits.tes -text
+results/*.csv text eol=crlf

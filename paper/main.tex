@@ -1,0 +1,136 @@
+\documentclass[10pt,twocolumn,letterpaper]{article}
+\usepackage[pagenumbers]{cvpr}
+\definecolor{linkblue}{rgb}{0.12,0.34,0.51}
+\usepackage[breaklinks,colorlinks,allcolors=linkblue]{hyperref}
+\hypersetup{pdftitle={How Far Does Blur Augmentation Transfer in Handwritten Digit Recognition?},
+            pdfauthor={wu hao yang}}
+\usepackage{balance}
+\def\confName{CVPR}
+\def\confYear{2026}
+\title{How Far Does Blur Augmentation Transfer in Handwritten Digit Recognition?}
+\author{wu hao yang}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Training on blurred copies of sharp images can improve recognition at the blur level used in training. How far does that benefit extend? Two classifiers were trained on the official UCI optical digits split, either on clean digits alone or with an additional copy of each digit blurred at a single Gaussian width of 0.8 input cells. At a prespecified, unseen test width of 1.2 cells, augmentation raised the accuracy of a radial-basis support vector machine from 65.89\% to 87.09\%. Of 1,797 test decisions, it corrected 412 errors and introduced 31. The effect reversed at the widest test blur of 2.0 cells, where the same intervention reduced accuracy from 40.12\% to 31.22\%. For logistic regression, augmentation still helped at that width. A single training width therefore improved recognition beyond the training condition, but the range of that benefit depended on the fitted classifier.
+\end{abstract}
+
+\section{Introduction}
+A handwritten zero has an enclosed center. On an $8\times8$ grid, even a small amount of smoothing can fill in that center and reduce the contrast between the stroke and its surroundings. A classifier trained on sharp digits may then assign a different label to the same handwriting. One inexpensive response is to include a blurred copy of every training digit. Its value depends on what happens when the test image is sharper or blurrier than that copy.
+
+Experiments with convolutional networks have found that mixing sharp and blurred images in training can recover some of the recognition accuracy lost to blur \citep{vasiljevic}. L\'ebl et al.\ observed transfer across different widths of a given blur type \citep{lebl}. Tanwar and Susan studied how recognizers perform under progressive blur on MNIST digits \citep{tanwar}. These findings motivate a narrower question that can be answered by tracking individual predictions. When the training data include just one blur width, at which test widths does augmentation correct more errors than it introduces?
+
+This study tests that question on digits from previously unseen writers, using a radial-basis-function support vector machine (RBF SVM) and multinomial logistic regression. Each model is fitted twice. The total training weight, classifier settings, test digits, and scoring rule are held fixed. The main comparison is the SVM at a stronger blur than it saw during training. The other widths show how the result changes as the strokes become progressively harder to distinguish.
+
+\section{Experimental design}
+\subsection{Digits and blur}
+The UCI Optical Recognition of Handwritten Digits data contain 3,823 training examples from 30 writers and 1,797 test examples from 13 other writers \citep{optdigits}. Each feature counts foreground pixels in a $4\times4$ block of a normalized $32\times32$ binary image. The resulting $8\times8$ array has integer entries from 0 to 16. All values are divided by 16 before training or blurring.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/examples.pdf}
+\caption{The first two official test digits at four blur widths, on a common intensity scale. Darker cells contain more foreground. The two left columns illustrate the widths used in mixed training. At $\sigma=1.2$, a faint opening remains in the zero. At $\sigma=2.0$, the opening disappears.}
+\label{fig:examples}
+\end{figure}
+
+Blur is applied directly to the $8\times8$ arrays. A Gaussian filter smooths both spatial axes using reflective boundaries and a kernel truncated at four standard deviations. The width $\sigma$ is measured in cells of this grid. Each test image is scored at $\sigma\in\{0,0.4,0.8,1.2,1.6,2.0\}$ with its original label. A width of zero leaves the input untouched. Figure~\ref{fig:examples} illustrates the transformation.
+
+\subsection{Training and evaluation}
+In the clean condition, each training digit has weight one. In the augmented condition, the original and its copy at $\sigma=0.8$ each receive weight one half. This keeps the total sample weight at 3,823 for both fits. It also keeps the SVM penalty budget per original example fixed. No image is renormalized after filtering.
+
+The SVM uses one-versus-one classification with the kernel $K(x,z)=\exp(-0.1\|x-z\|_2^2)$, $C=10$, and solver tolerance $10^{-3}$. Fixing the kernel width avoids an automatic bandwidth change when the training features change. Logistic regression uses a multinomial loss, an $\ell_2$ penalty, $C=1$, and L-BFGS with tolerance $10^{-4}$ and a limit of 3,000 iterations. All settings, including the primary comparison at $\sigma=1.2$, were fixed before test scoring.
+
+Top-1 accuracy is the fraction of test digits classified correctly. Because both fits see the same test images, the gain in percentage points can be written as
+\begin{equation}
+  \Delta = 100\,\frac{n_{\mathrm{fixed}}-n_{\mathrm{lost}}}{1797},
+  \label{eq:delta}
+\end{equation}
+where $n_{\mathrm{fixed}}$ counts baseline errors corrected by augmentation and $n_{\mathrm{lost}}$ counts previously correct predictions that become errors. A paired percentile bootstrap resamples the 1,797 test rows with replacement 10,000 times (seed 2026). All contrasts use the same resampled indices. The 95\% intervals describe image-level variation for these fitted classifiers. Secondary comparisons are descriptive.
+
+\section{Results}
+\begin{table}[t]
+\centering
+\caption{Top-1 accuracy (\%) on all 1,797 test digits at every evaluated blur width. Mixed training includes clean digits and copies at $\sigma=0.8$. The bold row is the prespecified test width for the SVM comparison.}
+\label{tab:accuracy}
+\small
+\begin{tabular}{r rr rr}
+\toprule
+& \multicolumn{2}{c}{RBF SVM} & \multicolumn{2}{c}{Logistic regression}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Test $\sigma$ & Clean & Mixed & Clean & Mixed\\
+\midrule
+0.0 & 97.89 & 97.05 & 94.77 & 94.55\\
+0.4 & 97.89 & 97.16 & 94.82 & 94.44\\
+0.8 & 91.10 & 96.61 & 84.64 & 92.32\\
+\textbf{1.2} & \textbf{65.89} & \textbf{87.09} & 47.52 & 86.64\\
+1.6 & 51.25 & 64.27 & 23.82 & 73.23\\
+2.0 & 40.12 & 31.22 & 11.91 & 36.78\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Transfer to a stronger blur.}
+At $\sigma=1.2$, the clean-trained SVM classified 1,184 test digits correctly. With augmentation, it classified 1,565 correctly. The net gain was 381 digits, or 21.20 percentage points (95\% paired interval 19.09 to 23.26). Equation~\ref{eq:delta} shows where that gain came from. Of the 613 errors made by the clean-trained SVM, 412 were corrected. Only 31 of its 1,184 correct predictions became errors. Logistic regression reached nearly the same augmented accuracy at this width (86.64\%), despite a substantially lower clean-trained starting point (47.52\%).
+
+\paragraph{Cost on sharp inputs.}
+At $\sigma=0$, the SVM lost 21 correct predictions and gained six. Its accuracy fell by 0.83 points (95\% interval $-1.39$ to $-0.28$). The logistic regression change was smaller, at $-0.22$ points (interval $-0.72$ to $0.28$). At $\sigma=0.4$, both augmented models again scored slightly below their clean-trained counterparts. Table~\ref{tab:accuracy} gives the exact pattern across the full range, including the training width.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/accuracy.pdf}
+\caption{Accuracy across the six test widths. The same four fits are used at every width. The SVM training conditions change order between the 1.6 and 2.0 measurements. The logistic regression curves remain separated in favor of mixed training at both widths.}
+\label{fig:accuracy}
+\end{figure}
+
+\paragraph{Reversal at the widest blur.}
+At $\sigma=1.6$, augmentation still improved SVM accuracy by 13.02 points. At $\sigma=2.0$, the difference reversed to $-8.90$ points (95\% interval $-11.41$ to $-6.46$). Although augmentation corrected 183 errors at this width, it introduced 343. The augmented logistic regression fit behaved differently. It corrected 447 errors without losing a single previously correct decision. Even this improvement left its absolute accuracy at just 36.78\% (Figure~\ref{fig:accuracy}).
+
+\paragraph{Which labels absorbed the errors?}
+A post hoc count of predictions shows how concentrated the decisions became. At $\sigma=2.0$, the clean-trained SVM predicted an eight for 834 images, although only 174 test images were eights. The augmented SVM predicted a four for 1,064 images, including 180 genuine fours and 884 other digits. The clean-trained logistic regression fit was more concentrated still, assigning a four to 1,750 images out of 1,797.
+
+\begin{table}[t]
+\centering
+\caption{Paired outcomes for all training comparisons. Fixed and lost count changes in correctness after augmentation. Gain and its 95\% image-bootstrap interval are in percentage points.}
+\label{tab:paired}
+\footnotesize
+\begin{tabular}{l r rr r r}
+\toprule
+Model & Test $\sigma$ & Fixed & Lost & Gain & 95\% interval\\
+\midrule
+SVM & 0.0 & 6 & 21 & $-0.83$ & [$-1.39$, $-0.28$]\\
+    & 0.4 & 7 & 20 & $-0.72$ & [$-1.28$, $-0.17$]\\
+    & 0.8 & 119 & 20 & 5.51 & [4.28, 6.79]\\
+    & 1.2 & 412 & 31 & 21.20 & [19.09, 23.26]\\
+    & 1.6 & 367 & 133 & 13.02 & [10.63, 15.41]\\
+    & 2.0 & 183 & 343 & $-8.90$ & [$-11.41$, $-6.46$]\\
+\midrule
+Logistic & 0.0 & 9 & 13 & $-0.22$ & [$-0.72$, 0.28]\\
+         & 0.4 & 10 & 17 & $-0.39$ & [$-0.95$, 0.17]\\
+         & 0.8 & 163 & 25 & 7.68 & [6.23, 9.07]\\
+         & 1.2 & 728 & 25 & 39.12 & [36.67, 41.51]\\
+         & 1.6 & 895 & 7 & 49.42 & [47.08, 51.81]\\
+         & 2.0 & 447 & 0 & 24.87 & [22.93, 26.88]\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Discussion}
+Evaluating only at the training width would have missed two features of the results. First, the SVM gain was larger one step beyond the training width (21.20 points at 1.2) than at the training width itself (5.51 points). The clean-trained SVM had more errors available to correct at 1.2 (Table~\ref{tab:paired}). Second, the two augmented classifiers were less than half a percentage point apart at 1.2 but differed in the \emph{direction} of their gains at 2.0. Measuring one representative width would give an incomplete account of either fit.
+
+The experiment changes one training condition within each classifier. It does not isolate why the linear and kernel models respond differently. Each was tested at one regularization setting, and the SVM at one kernel width. The label counts describe a failure pattern without identifying its cause. The smoothing also acts on block counts after the original images have been reduced in resolution. Blur introduced by a moving camera or a defocused lens acts at an earlier stage of image formation. Its effect would require a separate test.
+
+Finally, several images come from each writer. Writer IDs are absent from the processed feature files. The row bootstrap therefore does not measure uncertainty over new groups of writers or over retraining on another sample. For a broader test, the same paired comparison could be repeated on higher-resolution images with writer identifiers and with blur applied before downsampling.
+
+\balance
+\section{Conclusion}
+Training with a single blur width corrected 381 more SVM decisions than it lost at an unseen, stronger width. At the widest tested blur, that balance reversed, while logistic regression continued to gain from the same augmentation. For these low-resolution digits, the useful range of a blur augmentation depends on the classifier and the test width.
+
+\noindent\textbf{Code and data.} \href{https://github.com/wnby/digit-blur-transfer}{github.com/wnby/digit-blur-transfer}
+
+{\small
+\bibliographystyle{ieeenat_fullname}
+\bibliography{references}
+}
+\end{document}

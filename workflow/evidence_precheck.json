@@ -1,0 +1,595 @@
+{
+  "results": [
+    {
+      "id": "svm-0-clean_accuracy_pct",
+      "value": "97.885364",
+      "source": "workflow\\evidence.json",
+      "status": "verified",
+      "detail": "'97.885364' found in workflow\\evidence.json"
+    },
+    {
+      "id": "svm-0-augmented_accuracy_pct",
+      "value": "97.050640",
+      "source": "workflow\\evidence.json",
+      "status": "verified",
+      "detail": "'97.050640' found in workflow\\evidence.json"
+    },
+    {
+      "id": "svm-0-gain_pp",
+      "value": "-0.834725",
+      "source": "workflow\\evidence.json",
+      "status": "verified",
+      "detail": "'-0.834725' found in workflow\\evidence.json"
+    },
+    {
+      "id": "svm-0-lower_95_pp",
+      "value": "-1.391208",
+      "source": "workflow\\evidence.json",
+      "status": "verified",
+      "detail": "'-1.391208' found in workflow\\evidence.json"
+    },
+    {
+      "id": "svm-0-upper_95_pp",
+      "value": "-0.278242",
+      "source": "workflow\\evidence.json",
+      "status": "verified",
+      "detail": "'-0.278242' found in workflow\\evidence.json"
+    },
+    {
+      "id": "svm-0-errors_corrected",
+      "value": "6",
+      "source": "workflow\\evidence.json",
+      "status": "verified",
+      "detail": "'6' found in workflow\\evidence.json"
+    },
+    {
+      "id": "svm-0-new_errors",
+      "value": "21",
+      "source": "workflow\\evidence.json",
+      "status": "verified",
+      "detail": "'21' found in workflow\\evidence.json"
+    },
+    {
+      "id": "svm-0.4-clean_accuracy_pct",
+      "value": "97.885364",
+      "source": "workflow\\evidence.json",
+      "status": "verified",
+      "detail": "'97.885364' found in workflow\\evidence.json"
+    },
+    {
+      "id": "svm-0.4-augmented_accuracy_pct",
+      "value": "97.161937",
+      "source": "workflow\\evidence.json",
+      "status": "verified",
+      "detail": "'97.161937' found in workflow\\evidence.json"
+    },
+    {
+      "id": "svm-0.4-gain_pp",
+      "value": "-0.723428",
+      "source": "workflow\\evidence.json",
+      "status": "verified",
+      "detail": "'-0.723428' found in workflow\\evidence.json"
+    },
+    {
+      "id": "svm-0.4-lower_95_pp",
+      "value": "-1.279911",
+      "source": "workflow\\evidence.json",
+      "status": "verified",
+      "detail": "'-1.279911' found in workflow\\evidence.json"
+    },
+    {
+      "id": "svm-0.4-upper_95_pp",
+      "value": "-0.166945",
+      "source": "workflow\\evidence.json",
+      "status": "verified",
+      "detail": "'-0.166945' found in workflow\\evidence.json"
+    },
+    {
+      "id": "svm-0.4-errors_corrected",
+      "value": "7",
+      "source": "workflow\\evidence.json",
+      "status": "verified",
+      "detail": "'7' found in workflow\\evidence.json"
+    },
+    {
+      "id": "svm-0.4-new_errors",
+      "value": "20",
+      "source": "workflow\\evidence.json",
+      "status": "verified",
+      "detail": "'20' found in workflow\\evidence.json"
+    },
+    {
+      "id": "svm-0.8-clean_accuracy_pct",
+      "value": "91.096272",
+      "source": "workflow\\evidence.json",
+      "status": "verified",
+      "detail": "'91.096272' found in workflow\\evidence.json"
+    },
+    {
+      "id": "svm-0.8-augmented_accuracy_pct",
+      "value": "96.605454",
+      "source": "workflow\\evidence.json",
+      "status": "verified",
+      "detail": "'96.605454' found in workflow\\evidence.json"
+    },
+    {
+      "id": "svm-0.8-gain_pp",
+      "value": "5.509182",
+      "source": "workflow\\evidence.json",
+      "status": "verified",
+      "detail": "'5.509182' found in workflow\\evidence.json"
+    },
+    {
+      "id": "svm-0.8-lower_95_pp",
+      "value": "4.284919",
+      "source": "workflow\\evidence.json",
+      "status": "verified",
+      "detail": "'4.284919' found in workflow\\evidence.json"
+    },
+    {
+      "id": "svm-0.8-upper_95_pp",
+      "value": "6.789093",
+      "source": "workflow\\evidence.json",
+      "status": "verified",
+      "detail": "'6.789093' found in workflow\\evidence.json"
+    },
+    {
+      "id": "svm-0.8-errors_corrected",
+      "value": "119",
+      "source": "workflow\\evidence.json",
+      "status": "verified",
+      "detail": "'119' found in workflow\\evidence.json"
+    },
+    {
+      "id": "svm-0.8-new_errors",
+      "value": "20",
+      "source": "workflow\\evidence.json",
+      "status": "verified",
+      "detail": "'20' found in workflow\\evidence.json"
+    },
+    {
+      "id": "svm-1.2-clean_accuracy_pct",
+      "value": "65.887590",
+      "source": "workflow\\evidence.json",
+      "status": "verified",
+      "detail": "'65.887590' found in workflow\\evidence.json"
+    },
+    {
+      "id": "svm-1.2-augmented_accuracy_pct",
+      "value": "87.089594",
+      "source": "workflow\\evidence.json",
+      "status": "verified",
+      "detail": "'87.089594' found in workflow\\evidence.json"
+    },
+    {
+      "id": "svm-1.2-gain_pp",
+      "value": "21.202003",
+      "source": "workflow\\evidence.json",
+      "status": "verified",
+      "detail": "'21.202003' found in workflow\\evidence.json"
+    },
+    {
+      "id": "svm-1.2-lower_95_pp",
+      "value": "19.087368",
+      "source": "workflow\\evidence.json",
+      "status": "verified",
+      "detail": "'19.087368' found in workflow\\evidence.json"
+    },
+    {
+      "id": "svm-1.2-upper_95_pp",
+      "value": "23.260991",
+      "source": "workflow\\evidence.json",
+      "status": "verified",
+      "detail": "'23.260991' found in workflow\\evidence.json"
+    },
+    {
+      "id": "svm-1.2-errors_corrected",
+      "value": "412",
+      "source": "workflow\\evidence.json",
+      "status": "verified",
+      "detail": "'412' found in workflow\\evidence.json"
+    },
+    {
+      "id": "svm-1.2-new_errors",
+      "value": "31",
+      "source": "workflow\\evidence.json",
+      "status": "verified",
+      "detail": "'31' found in workflow\\evidence.json"
+    },
+    {
+      "id": "svm-1.6-clean_accuracy_pct",
+      "value": "51.252087",
+      "source": "workflow\\evidence.json",
+      "status": "verified",
+      "detail": "'51.252087' found in workflow\\evidence.json"
+    },
+    {
+      "id": "svm-1.6-augmented_accuracy_pct",
+      "value": "64.273790",
+      "source": "workflow\\evidence.json",
+      "status": "verified",
+      "detail": "'64.273790' found in workflow\\evidence.json"
+    },
+    {
+      "id": "svm-1.6-gain_pp",
+      "value": "13.021703",
+      "source": "workflow\\evidence.json",
+      "status": "verified",
+      "detail": "'13.021703' found in workflow\\evidence.json"
+    },
+    {
+      "id": "svm-1.6-lower_95_pp",
+      "value": "10.628826",
+      "source": "workflow\\evidence.json",
+      "status": "verified",
+      "detail": "'10.628826' found in workflow\\evidence.json"
+    },
+    {
+      "id": "svm-1.6-upper_95_pp",
+      "value": "15.414580",
+      "source": "workflow\\evidence.json",
+      "status": "verified",
+      "detail": "'15.414580' found in workflow\\evidence.json"
+    },
+    {
+      "id": "svm-1.6-errors_corrected",
+      "value": "367",
+      "source": "workflow\\evidence.json",
+      "status": "verified",
+      "detail": "'367' found in workflow\\evidence.json"
+    },
+    {
+      "id": "svm-1.6-new_errors",
+      "value": "133",
+      "source": "workflow\\evidence.json",
+      "status": "verified",
+      "detail": "'133' found in workflow\\evidence.json"
+    },
+    {
+      "id": "svm-2.0-clean_accuracy_pct",
+      "value": "40.122426",
+      "source": "workflow\\evidence.json",
+      "status": "verified",
+      "detail": "'40.122426' found in workflow\\evidence.json"
+    },
+    {
+      "id": "svm-2.0-augmented_accuracy_pct",
+      "value": "31.218698",
+      "source": "workflow\\evidence.json",
+      "status": "verified",
+      "detail": "'31.218698' found in workflow\\evidence.json"
+    },
+    {
+      "id": "svm-2.0-gain_pp",
+      "value": "-8.903728",
+      "source": "workflow\\evidence.json",
+      "status": "verified",
+      "detail": "'-8.903728' found in workflow\\evidence.json"
+    },
+    {
+      "id": "svm-2.0-lower_95_pp",
+      "value": "-11.407902",
+      "source": "workflow\\evidence.json",
+      "status": "verified",
+      "detail": "'-11.407902' found in workflow\\evidence.json"
+    },
+    {
+      "id": "svm-2.0-upper_95_pp",
+      "value": "-6.455203",
+      "source": "workflow\\evidence.json",
+      "status": "verified",
+      "detail": "'-6.455203' found in workflow\\evidence.json"
+    },
+    {
+      "id": "svm-2.0-errors_corrected",
+      "value": "183",
+      "source": "workflow\\evidence.json",
+      "status": "verified",
+      "detail": "'183' found in workflow\\evidence.json"
+    },
+    {
+      "id": "svm-2.0-new_errors",
+      "value": "343",
+      "source": "workflow\\evidence.json",
+      "status": "verified",
+      "detail": "'343' found in workflow\\evidence.json"
+    },
+    {
+      "id": "logistic-0-clean_accuracy_pct",
+      "value": "94.769060",
+      "source": "workflow\\evidence.json",
+      "status": "verified",
+      "detail": "'94.769060' found in workflow\\evidence.json"
+    },
+    {
+      "id": "logistic-0-augmented_accuracy_pct",
+      "value": "94.546466",
+      "source": "workflow\\evidence.json",
+      "status": "verified",
+      "detail": "'94.546466' found in workflow\\evidence.json"
+    },
+    {
+      "id": "logistic-0-gain_pp",
+      "value": "-0.222593",
+      "source": "workflow\\evidence.json",
+      "status": "verified",
+      "detail": "'-0.222593' found in workflow\\evidence.json"
+    },
+    {
+      "id": "logistic-0-lower_95_pp",
+      "value": "-0.723428",
+      "source": "workflow\\evidence.json",
+      "status": "verified",
+      "detail": "'-0.723428' found in workflow\\evidence.json"
+    },
+    {
+      "id": "logistic-0-upper_95_pp",
+      "value": "0.278242",
+      "source": "workflow\\evidence.json",
+      "status": "verified",
+      "detail": "'0.278242' found in workflow\\evidence.json"
+    },
+    {
+      "id": "logistic-0-errors_corrected",
+      "value": "9",
+      "source": "workflow\\evidence.json",
+      "status": "verified",
+      "detail": "'9' found in workflow\\evidence.json"
+    },
+    {
+      "id": "logistic-0-new_errors",
+      "value": "13",
+      "source": "workflow\\evidence.json",
+      "status": "verified",
+      "detail": "'13' found in workflow\\evidence.json"
+    },
+    {
+      "id": "logistic-0.4-clean_accuracy_pct",
+      "value": "94.824708",
+      "source": "workflow\\evidence.json",
+      "status": "verified",
+      "detail": "'94.824708' found in workflow\\evidence.json"
+    },
+    {
+      "id": "logistic-0.4-augmented_accuracy_pct",
+      "value": "94.435170",
+      "source": "workflow\\evidence.json",
+      "status": "verified",
+      "detail": "'94.435170' found in workflow\\evidence.json"
+    },
+    {
+      "id": "logistic-0.4-gain_pp",
+      "value": "-0.389538",
+      "source": "workflow\\evidence.json",
+      "status": "verified",
+      "detail": "'-0.389538' found in workflow\\evidence.json"
+    },
+    {
+      "id": "logistic-0.4-lower_95_pp",
+      "value": "-0.946021",
+      "source": "workflow\\evidence.json",
+      "status": "verified",
+      "detail": "'-0.946021' found in workflow\\evidence.json"
+    },
+    {
+      "id": "logistic-0.4-upper_95_pp",
+      "value": "0.166945",
+      "source": "workflow\\evidence.json",
+      "status": "verified",
+      "detail": "'0.166945' found in workflow\\evidence.json"
+    },
+    {
+      "id": "logistic-0.4-errors_corrected",
+      "value": "10",
+      "source": "workflow\\evidence.json",
+      "status": "verified",
+      "detail": "'10' found in workflow\\evidence.json"
+    },
+    {
+      "id": "logistic-0.4-new_errors",
+      "value": "17",
+      "source": "workflow\\evidence.json",
+      "status": "verified",
+      "detail": "'17' found in workflow\\evidence.json"
+    },
+    {
+      "id": "logistic-0.8-clean_accuracy_pct",
+      "value": "84.641068",
+      "source": "workflow\\evidence.json",
+      "status": "verified",
+      "detail": "'84.641068' found in workflow\\evidence.json"
+    },
+    {
+      "id": "logistic-0.8-augmented_accuracy_pct",
+      "value": "92.320534",
+      "source": "workflow\\evidence.json",
+      "status": "verified",
+      "detail": "'92.320534' found in workflow\\evidence.json"
+    },
+    {
+      "id": "logistic-0.8-gain_pp",
+      "value": "7.679466",
+      "source": "workflow\\evidence.json",
+      "status": "verified",
+      "detail": "'7.679466' found in workflow\\evidence.json"
+    },
+    {
+      "id": "logistic-0.8-lower_95_pp",
+      "value": "6.232610",
+      "source": "workflow\\evidence.json",
+      "status": "verified",
+      "detail": "'6.232610' found in workflow\\evidence.json"
+    },
+    {
+      "id": "logistic-0.8-upper_95_pp",
+      "value": "9.070673",
+      "source": "workflow\\evidence.json",
+      "status": "verified",
+      "detail": "'9.070673' found in workflow\\evidence.json"
+    },
+    {
+      "id": "logistic-0.8-errors_corrected",
+      "value": "163",
+      "source": "workflow\\evidence.json",
+      "status": "verified",
+      "detail": "'163' found in workflow\\evidence.json"
+    },
+    {
+      "id": "logistic-0.8-new_errors",
+      "value": "25",
+      "source": "workflow\\evidence.json",
+      "status": "verified",
+      "detail": "'25' found in workflow\\evidence.json"
+    },
+    {
+      "id": "logistic-1.2-clean_accuracy_pct",
+      "value": "47.523651",
+      "source": "workflow\\evidence.json",
+      "status": "verified",
+      "detail": "'47.523651' found in workflow\\evidence.json"
+    },
+    {
+      "id": "logistic-1.2-augmented_accuracy_pct",
+      "value": "86.644407",
+      "source": "workflow\\evidence.json",
+      "status": "verified",
+      "detail": "'86.644407' found in workflow\\evidence.json"
+    },
+    {
+      "id": "logistic-1.2-gain_pp",
+      "value": "39.120757",
+      "source": "workflow\\evidence.json",
+      "status": "verified",
+      "detail": "'39.120757' found in workflow\\evidence.json"
+    },
+    {
+      "id": "logistic-1.2-lower_95_pp",
+      "value": "36.672231",
+      "source": "workflow\\evidence.json",
+      "status": "verified",
+      "detail": "'36.672231' found in workflow\\evidence.json"
+    },
+    {
+      "id": "logistic-1.2-upper_95_pp",
+      "value": "41.513634",
+      "source": "workflow\\evidence.json",
+      "status": "verified",
+      "detail": "'41.513634' found in workflow\\evidence.json"
+    },
+    {
+      "id": "logistic-1.2-errors_corrected",
+      "value": "728",
+      "source": "workflow\\evidence.json",
+      "status": "verified",
+      "detail": "'728' found in workflow\\evidence.json"
+    },
+    {
+      "id": "logistic-1.2-new_errors",
+      "value": "25",
+      "source": "workflow\\evidence.json",
+      "status": "verified",
+      "detail": "'25' found in workflow\\evidence.json"
+    },
+    {
+      "id": "logistic-1.6-clean_accuracy_pct",
+      "value": "23.817474",
+      "source": "workflow\\evidence.json",
+      "status": "verified",
+      "detail": "'23.817474' found in workflow\\evidence.json"
+    },
+    {
+      "id": "logistic-1.6-augmented_accuracy_pct",
+      "value": "73.233166",
+      "source": "workflow\\evidence.json",
+      "status": "verified",
+      "detail": "'73.233166' found in workflow\\evidence.json"
+    },
+    {
+      "id": "logistic-1.6-gain_pp",
+      "value": "49.415693",
+      "source": "workflow\\evidence.json",
+      "status": "verified",
+      "detail": "'49.415693' found in workflow\\evidence.json"
+    },
+    {
+      "id": "logistic-1.6-lower_95_pp",
+      "value": "47.078464",
+      "source": "workflow\\evidence.json",
+      "status": "verified",
+      "detail": "'47.078464' found in workflow\\evidence.json"
+    },
+    {
+      "id": "logistic-1.6-upper_95_pp",
+      "value": "51.808570",
+      "source": "workflow\\evidence.json",
+      "status": "verified",
+      "detail": "'51.808570' found in workflow\\evidence.json"
+    },
+    {
+      "id": "logistic-1.6-errors_corrected",
+      "value": "895",
+      "source": "workflow\\evidence.json",
+      "status": "verified",
+      "detail": "'895' found in workflow\\evidence.json"
+    },
+    {
+      "id": "logistic-1.6-new_errors",
+      "value": "7",
+      "source": "workflow\\evidence.json",
+      "status": "verified",
+      "detail": "'7' found in workflow\\evidence.json"
+    },
+    {
+      "id": "logistic-2.0-clean_accuracy_pct",
+      "value": "11.908737",
+      "source": "workflow\\evidence.json",
+      "status": "verified",
+      "detail": "'11.908737' found in workflow\\evidence.json"
+    },
+    {
+      "id": "logistic-2.0-augmented_accuracy_pct",
+      "value": "36.783528",
+      "source": "workflow\\evidence.json",
+      "status": "verified",
+      "detail": "'36.783528' found in workflow\\evidence.json"
+    },
+    {
+      "id": "logistic-2.0-gain_pp",
+      "value": "24.874791",
+      "source": "workflow\\evidence.json",
+      "status": "verified",
+      "detail": "'24.874791' found in workflow\\evidence.json"
+    },
+    {
+      "id": "logistic-2.0-lower_95_pp",
+      "value": "22.927101",
+      "source": "workflow\\evidence.json",
+      "status": "verified",
+      "detail": "'22.927101' found in workflow\\evidence.json"
+    },
+    {
+      "id": "logistic-2.0-upper_95_pp",
+      "value": "26.878130",
+      "source": "workflow\\evidence.json",
+      "status": "verified",
+      "detail": "'26.878130' found in workflow\\evidence.json"
+    },
+    {
+      "id": "logistic-2.0-errors_corrected",
+      "value": "447",
+      "source": "workflow\\evidence.json",
+      "status": "verified",
+      "detail": "'447' found in workflow\\evidence.json"
+    },
+    {
+      "id": "logistic-2.0-new_errors",
+      "value": "0",
+      "source": "workflow\\evidence.json",
+      "status": "verified",
+      "detail": "'0' found in workflow\\evidence.json"
+    }
+  ],
+  "summary": {
+    "verified": 84
+  }
+}
