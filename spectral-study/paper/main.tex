@@ -1,0 +1,29 @@
+\documentclass[10pt,twocolumn,letterpaper]{article}
+\usepackage[pagenumbers]{cvpr}
+\usepackage{amsfonts}
+\usepackage{microtype}
+\usepackage{balance}
+\definecolor{linkblue}{rgb}{.08,.31,.43}
+\usepackage[breaklinks,colorlinks,allcolors=linkblue]{hyperref}
+\def\confName{CVPR}
+\def\confYear{2026}
+\title{Which Blurred Images Belong in the Same Calibration Pool?}
+\author{wu hao yang}
+\hypersetup{pdftitle={Which Blurred Images Belong in the Same Calibration Pool?},pdfauthor={wu hao yang}}
+\newcommand{\calib}{\mathcal C}
+\newcommand{\E}{\mathbb E}
+\makeatletter
+\newcommand{\tablerows}[1]{\@@input tables/#1.tex }
+\makeatother
+\begin{document}
+\maketitle
+\input{opening}
+\input{method}
+\input{experiments}
+\input{results}
+\input{discussion}
+{\small\bibliographystyle{ieeenat_fullname}\bibliography{references}}
+\clearpage
+\appendix
+\input{supplement}
+\end{document}

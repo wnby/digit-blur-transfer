@@ -1,0 +1,33 @@
+\section{Two prospective tests}
+\label{sec:design}
+\paragraph{Data and separation.}
+The first test uses MNIST \citep{lecun1998} and the standard USPS split \citep{hull1994}. The second adds Kuzushiji-MNIST (KMNIST), ten classes of cursive Japanese characters \citep{clanuwat2018}. Every classifier is trained on its own dataset. For each official test split, a fixed, label-independent permutation reserves the first 512 images for calibration and all remaining images for evaluation (Table~\ref{tab:data}). The source power comes only from official training inputs. Neither the calibrator nor the model is fitted on evaluation rows. All classifiers preserve the original image dimensions.
+
+\begin{table}[t]
+\centering\small
+\caption{Disjoint roles of official examples. Calibration labels are unused. OptDigits is an exploratory acquisition-order check.}
+\label{tab:data}
+\begin{tabular}{lrrrr}
+\toprule
+Dataset & Grid & Train & Calib. & Evaluate\\
+\midrule
+MNIST & $28^2$ & 60,000 & 512 & 9,488\\
+USPS & $16^2$ & 7,291 & 512 & 1,495\\
+KMNIST & $28^2$ & 60,000 & 512 & 9,488\\
+OptDigits & $8^2$ & 3,823 & 512 & 1,285\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Image formation.}
+On a square grid of side $m$, apply the discrete heat operator at time $t=(rm)^2/2$, where $r$ is a width measured as a fraction of the image side. The reflecting Laplacian has eigenvalues $4[\sin^2(\pi k/2m)+\sin^2(\pi j/2m)]$ in the orthonormal DCT-II basis \citep{ng1999neumann}. For the periodic control, replace $2m$ with $m$ and use a two-dimensional FFT. We transform back to the image domain, clip, and either retain float32 values or round to the nearest of 256 or 16 evenly spaced levels (Q8 or Q4). The five widths are $r=0,.05,.10,.15,.20$. A fixed $r$ corresponds to different absolute filter widths on MNIST and USPS. The unlabeled estimators use a fixed basis and the output bit depth. They receive no numerical blur response or width.
+
+\paragraph{Models and comparators.}
+The CNN uses two convolution--ReLU--max-pooling blocks, with 24 and 48 channels, followed by a $4\times4$ adaptive average pool, a 96-unit hidden layer and ten logits (85,450 trainable parameters). Clean training, pooled-width augmentation and single-width matched training share initialization, example permutations and numbers of updates within each seed. Pooled training draws one of five widths uniformly for each digit each epoch. Matched training uses only $r=.15$. Both use Q8. All runs use AdamW, batch size 256 and a cosine learning-rate schedule from $.001$ to $.0001$; weight decay is $.0001$. Initial budgets are eight epochs for MNIST/KMNIST and sixteen for USPS. Seeds are 17, 29 and 43. A separate control refits all three MNIST and USPS arms from scratch at four times their original budget.
+
+Two references have additional information. A known-kernel Wiener filter receives the true response and training power. A group-specific calibration filter sees the true blur labels of both the pool and query. Both are attainable reference procedures with their own estimation errors. Neither defines a ceiling on recognition.
+
+\paragraph{Endpoints and uncertainty.}
+Before evaluating MNIST or USPS, we fixed the primary condition at reflected blur $r=.15$ and Q8. The contrast compares the same clean CNN before and after cosine-domain calibration with Eq.~\eqref{eq:wiener}. After observing the mixed-pool failure on those datasets, we fixed a second protocol before scoring KMNIST. Its primary contrast compares 64 focus neighbors with all 512 calibration images when both pool and queries contain the five widths in balanced proportions. A cyclic width assignment is applied separately to the two permuted sets, independently of content and labels.
+
+We average the paired correctness difference across seeds for each evaluation image and resample images 10,000 times (seed 5617). Percentile intervals condition on the trained models and calibration pool. We also report individual seed gains. We required positive lower 95\% limits on both stage-one datasets and checked a two-point margin; the KMNIST criterion requires a lower limit above two points. The other contrasts are descriptive. Both dated protocols and the complete per-image predictions are in the \href{https://github.com/wnby/digit-blur-transfer/tree/main/spectral-study}{public repository}.

@@ -1,0 +1,77 @@
+[
+  {
+    "id": "mnist-baseline",
+    "value": "22.77965149",
+    "source": "workflow/primary_evidence.json"
+  },
+  {
+    "id": "mnist-corrected",
+    "value": "85.90148960",
+    "source": "workflow/primary_evidence.json"
+  },
+  {
+    "id": "mnist-gain",
+    "value": "63.12183811",
+    "source": "workflow/primary_evidence.json"
+  },
+  {
+    "id": "mnist-lower",
+    "value": "62.26461495",
+    "source": "workflow/primary_evidence.json"
+  },
+  {
+    "id": "mnist-upper",
+    "value": "63.98257448",
+    "source": "workflow/primary_evidence.json"
+  },
+  {
+    "id": "usps-baseline",
+    "value": "61.62764771",
+    "source": "workflow/primary_evidence.json"
+  },
+  {
+    "id": "usps-corrected",
+    "value": "93.04347826",
+    "source": "workflow/primary_evidence.json"
+  },
+  {
+    "id": "usps-gain",
+    "value": "31.41583055",
+    "source": "workflow/primary_evidence.json"
+  },
+  {
+    "id": "usps-lower",
+    "value": "29.14158305",
+    "source": "workflow/primary_evidence.json"
+  },
+  {
+    "id": "usps-upper",
+    "value": "33.73467113",
+    "source": "workflow/primary_evidence.json"
+  },
+  {
+    "id": "kmnist-baseline",
+    "value": "62.27866779",
+    "source": "workflow/primary_evidence.json"
+  },
+  {
+    "id": "kmnist-corrected",
+    "value": "76.02937043",
+    "source": "workflow/primary_evidence.json"
+  },
+  {
+    "id": "kmnist-gain",
+    "value": "13.75070264",
+    "source": "workflow/primary_evidence.json"
+  },
+  {
+    "id": "kmnist-lower",
+    "value": "13.11823707",
+    "source": "workflow/primary_evidence.json"
+  },
+  {
+    "id": "kmnist-upper",
+    "value": "14.37605396",
+    "source": "workflow/primary_evidence.json"
+  }
+]

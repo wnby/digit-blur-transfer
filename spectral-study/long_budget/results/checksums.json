@@ -1,0 +1,30 @@
+{
+  "mnist": {
+    "new_checkpoints_sha256": {
+      "mnist_clean_s17": "30c5f3631eada2f7d389f77803a7456b0b85f09ef9c1115b6645949f581b9f2f",
+      "mnist_pooled_s17": "dfe19f6738eba312e15853e745a25c067afa9f2acff04f8b07a10782d523fec9",
+      "mnist_matched_s17": "ab2d0fdc2944dfdece4826dab77d12efdca7169551ac16c0d82bf2ed5afe075f",
+      "mnist_clean_s29": "e9e31032e42fa4b6effc1547bc537e4f6dfb046ae96fc7a5d87719e4a487a532",
+      "mnist_pooled_s29": "c912caf30f2aa19db3ad252389baeb073a4421b1feb936f07908a62abe7fadbd",
+      "mnist_matched_s29": "82099af473f77b8ad595d1e05ba3bfc19b247421b2b548bc833763ea01975b1d",
+      "mnist_clean_s43": "2de7626a6b97d03844fb02b89449047e554a0812bb474d7c32e07f4955c63848",
+      "mnist_pooled_s43": "3fc5ec242fa130075d4b039970b51c984f96ab34a78039c7e78da15e7047bd2a",
+      "mnist_matched_s43": "f8e840014a6c1c91df04aa3605d8987b90536e8e324a52ae7f2632362749188a"
+    },
+    "new_predictions_sha256": "027ea250bf7c281f365643b1a14be8930be68f1676e47945679005695ab480f6"
+  },
+  "usps": {
+    "new_checkpoints_sha256": {
+      "usps_clean_s17": "0ab4d9c7c3c28ae75ec46d15c849db5fd1f9ee0890482e3313d5f487283b1a31",
+      "usps_pooled_s17": "4a440721ff9e17f70b96ee20cb0c10f505112c017e784d1ca07569a744692244",
+      "usps_matched_s17": "0b89bbf8ef207e878662780b248e3601785567574549f549ace3ca294ef50018",
+      "usps_clean_s29": "913aa73fe18d192087b211e101060dadf156267b680e48c097f4e8aaa61f3386",
+      "usps_pooled_s29": "6487ef42eb89ee58d58c9714ed204d0e53708feca07dec24e9075e630084809a",
+      "usps_matched_s29": "126085f4fa98efa77c80cab4d091a9c46fe90b60d04c3a082d80a56673eec0c9",
+      "usps_clean_s43": "b26066e0cd212510fa201764fa423882aa55268d345505a4874ae35e5bee87d8",
+      "usps_pooled_s43": "3dba065515fe2e5012d1bfdcfc753d799238787236a4dccc375aec90d47f3b5a",
+      "usps_matched_s43": "ffa8a1297c36eec0a5aa49076c4579ece8869ddb103747c3dae7e4262237f639"
+    },
+    "new_predictions_sha256": "a686e51d6b3101f581306a91cd746cb5a6603d693b007af9632f4e181bd0a255"
+  }
+}

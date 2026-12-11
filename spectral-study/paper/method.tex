@@ -1,0 +1,37 @@
+\section{Calibrating a frozen classifier}
+\label{sec:method}
+Let $f$ be a classifier trained on clean grayscale images. At deployment it receives a quantized, blurred image $y$ and has access to a pool $\calib$ of 512 unlabeled images. The only clean-image statistic required at inference is a table of average squared transform coefficients from the training set. Neither a sharp counterpart to $y$ nor the blur width is supplied. The digital bit depth is known.
+
+\subsection{What power can identify}
+Let $z_k$ denote the real coefficient of a clean image in an orthonormal two-dimensional cosine basis. Under a shared symmetric blur that is diagonal in this basis, an observed coefficient can be written as $\tilde z_k=h_kz_k+e_k$. Here $h_k$ is a nonnegative attenuation and $e_k$ is the transform of the rounding error. Let $P_k=\E[z_k^2]$ and $T_k=\E[\tilde z_k^2]$. In the absence of noise, $T_k=h_k^2P_k$ if the underlying clean power is common to source and target. At modes with positive $h_k$ and $P_k$, multiplying by $\sqrt{P_k/T_k}$ exactly recovers the clean coefficient in the population limit. This statement requires a common blur and clean power spectrum. It does not require identical training and calibration images.
+
+Rounding changes the argument. If $\E[z_ke_k]=0$ and $\E[e_k^2]=v$, then $T_k=h_k^2P_k+v$. The scalar gain minimizing $\E[(g_k\tilde z_k-z_k)^2]$ is $h_kP_k/T_k$. Eliminating $h_k$ gives a plug-in Wiener gain,
+\begin{equation}
+ g_k=\frac{\sqrt{P_k\,[T_k-v]_+}}{T_k}.
+ \label{eq:wiener}
+\end{equation}
+This is a zero-intercept least-squares rule for a coefficient. Recognition accuracy is evaluated separately. For rounding to $b$ bits over $[0,1]$ we use $v=1/[12(2^b-1)^2]$. An orthonormal transform preserves the covariance of white noise. Undithered image quantization does not in general produce white, signal-independent errors \citep{widrow1996quantization}. Section~\ref{sec:precision} measures this discrepancy. For unrounded input we set $v=0$.
+
+In practice $P_k$ and $T_k$ are sample powers. We floor denominators at $10^{-12}$, cap gains at 64, include the DC mode in gain estimation, invert the transform, and clip the restored pixels to $[0,1]$. Plain power matching takes the square root of the power ratio without subtracting $v$. Its Fourier counterpart uses squared complex magnitudes and preserves phase. Plain pixelwise RMS matching without noise subtraction provides a control with the same number of gains but no frequency separation.
+
+\subsection{Why a mixed pool can fail}
+Suppose blur width varies independently of content and write its response as $H_k$. The pooled power then measures $\E[H_k^2]P_k+v$. The best shared zero-intercept gain depends on $\E[H_k]P_k$, while inverting any particular query would require its own blur response. A pooled second moment at one frequency alone determines neither quantity. Adding more calibration images can therefore make the estimate of the wrong power more precise.
+
+Gradient energy is a standard focus cue \citep{pertuz2013}. To choose calibration examples without knowing the width, define a score from the sum of squared horizontal and vertical differences $D(y)$ and the centered intensity energy $V(y)$,
+\begin{equation}
+ F(y)=\log\frac{D(y)+10^{-12}}{V(y)+10^{-12}}.
+ \label{eq:focus}
+\end{equation}
+Both sums use the observed pixels, and differences use only adjacent in-image pairs. For each query we select its 64 nearest calibration images in absolute focus-score distance, breaking ties by calibration order. Their powers replace the global $T_k$ in Eq.~\eqref{eq:wiener}. Selection is based on one number per image. It never consults other query images, target labels, or classifier predictions.
+
+\paragraph{A reason to expect focus to track width.}
+Let $L$ be the reflecting grid Laplacian and $y(t)=\exp(-tL)x$. Apart from the numerical floor, $\exp F(y)$ is the Rayleigh quotient of $L$ on the centered image. For a nonconstant clean image with coefficients $z_k$ and non-DC eigenvalues $\lambda_k$, set $w_k(t)\propto z_k^2\exp(-2t\lambda_k)$, normalized to sum to one. Then
+\begin{equation}
+ \begin{aligned}
+ \frac{D(y(t))}{V(y(t))}&=\sum_k w_k(t)\lambda_k,\\
+ \frac{d}{dt}\frac{D(y(t))}{V(y(t))}
+ &=-2\,\mathrm{Var}_{w(t)}(\lambda_k)\leq0.
+ \end{aligned}
+ \label{eq:monotone}
+\end{equation}
+Thus blur cannot increase this ratio \emph{along the unquantized trajectory of one image}. Different characters start at different ratios, and rounding can perturb their order. A neighborhood in focus space can still contain several blur widths. We measure the fraction actually sharing each query's width using the hidden simulation metadata only after predictions are fixed.

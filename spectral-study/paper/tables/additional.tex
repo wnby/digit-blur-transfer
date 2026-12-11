@@ -1,0 +1,10 @@
+\begin{center}\small\begin{tabular}{lrrrrrrrrr}\toprule
+Periodic, $r=.15$, Q8 & Raw & Pixel & FFT & FFT+ & DCT & DCT+ & Known & Pooled & Matched\\\midrule
+MNIST & 22.59 & 15.20 & 84.82 & 86.67 & 76.04 & 80.21 & 87.21 & 80.57 & 82.74\\
+USPS & 53.96 & 58.77 & 92.93 & 92.95 & 92.62 & 92.51 & 92.95 & 85.20 & 85.73\\
+\bottomrule\end{tabular}\end{center}
+\begin{center}\small\begin{tabular}{lrrrrrr}\toprule
+Reflected, $r=.15$, Q8 & Same 32 & Same 128 & Same 512 & Mixed 512 & Logistic raw & Logistic DCT+\\\midrule
+MNIST & 84.69 & 85.92 & 85.90 & 34.25 & 21.63 & 77.03\\
+USPS & 92.62 & 93.02 & 93.04 & 71.13 & 66.56 & 91.37\\
+\bottomrule\end{tabular}\end{center}

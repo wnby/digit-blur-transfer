@@ -1,0 +1,104 @@
+{
+  "initial_hashes_by_dataset_seed": {
+    "mnist_s17": "b72e13d9981dd52a6793e1d3ce38f27352498deb242789d37829b9486e215316",
+    "mnist_s29": "54086172cdc21ab7084a2e1f22852c7c5e33fff6e8b3ef82be7184b5418d897c",
+    "mnist_s43": "66caed1b028bc90caa5c9db577dd304e1046ad2222053d860d1917b043685fb9",
+    "usps_s17": "b72e13d9981dd52a6793e1d3ce38f27352498deb242789d37829b9486e215316",
+    "usps_s29": "54086172cdc21ab7084a2e1f22852c7c5e33fff6e8b3ef82be7184b5418d897c",
+    "usps_s43": "66caed1b028bc90caa5c9db577dd304e1046ad2222053d860d1917b043685fb9"
+  },
+  "checkpoints": {
+    "mnist_clean_s17": {
+      "sha256": "9735921b8b5d59e233bca6a5b7864160e573afe97838f2ede4285a8be1a7a6fc",
+      "epochs": 8,
+      "final_loss": 0.07760010579427083
+    },
+    "mnist_pooled_s17": {
+      "sha256": "44667fb050ff3fb7d434cbad16d38e651e0d26d4116adcbb00f79d7a89a3911c",
+      "epochs": 8,
+      "final_loss": 0.39199485677083334
+    },
+    "mnist_matched_s17": {
+      "sha256": "90eda1a8074ec8828f4ba54dce3768c9db9c203fc9bfa795c832e229061fadd2",
+      "epochs": 8,
+      "final_loss": 0.4139994466145833
+    },
+    "mnist_clean_s29": {
+      "sha256": "f42985c26b7f762f6cb44b47f4a91ebf85f79c1c0e1185b3b3af3fd0e1b748f5",
+      "epochs": 8,
+      "final_loss": 0.08696371256510417
+    },
+    "mnist_pooled_s29": {
+      "sha256": "f8878d4327bb17d206718ea0487d6e11658bcfcb5e3575b4486c26be707b66c9",
+      "epochs": 8,
+      "final_loss": 0.440170703125
+    },
+    "mnist_matched_s29": {
+      "sha256": "b8d9c32f12937bb5abc417d62ad2dad5cd63f2167bcb0622586935e87f2a57c3",
+      "epochs": 8,
+      "final_loss": 0.4712798177083333
+    },
+    "mnist_clean_s43": {
+      "sha256": "f9f85a68319691b83bda638b96a2f71c442408459e9d8218ef1db43b960f5b5d",
+      "epochs": 8,
+      "final_loss": 0.082100146484375
+    },
+    "mnist_pooled_s43": {
+      "sha256": "140ef6ee0856fe19b6fd63eb6dd4fa2247f5c2a5b0007e885e161a18059cd87d",
+      "epochs": 8,
+      "final_loss": 0.41917581380208335
+    },
+    "mnist_matched_s43": {
+      "sha256": "bd0c3d766d53a63196c845597626ac9c14f77e967118a300ccdf7b98d701f9db",
+      "epochs": 8,
+      "final_loss": 0.458085546875
+    },
+    "usps_clean_s17": {
+      "sha256": "645d1a700eee1f65cf2aa1c233bdc5a9e016f2da0ae3fad3ba8a77db3044c4f6",
+      "epochs": 16,
+      "final_loss": 0.11991662786847655
+    },
+    "usps_pooled_s17": {
+      "sha256": "0cdf60659cc02f29c5fe2422e4ebd759fa0e88192269c337278f0d806a8f8255",
+      "epochs": 16,
+      "final_loss": 0.25852503166360924
+    },
+    "usps_matched_s17": {
+      "sha256": "828b4752023e81d1463bcd401e64f01495ed7f26ed1eb0f62d3af2504d6f4074",
+      "epochs": 16,
+      "final_loss": 0.2669280934703316
+    },
+    "usps_clean_s29": {
+      "sha256": "2a5978b7d6826d54bdb1ab45609ae8549a78f9f25da4a9800a3db7cc926b4b6f",
+      "epochs": 16,
+      "final_loss": 0.11196580886056011
+    },
+    "usps_pooled_s29": {
+      "sha256": "973f6122df8e83fa966e88b2b04ffda21551612e0068784c4aeb37884e4ab4ea",
+      "epochs": 16,
+      "final_loss": 0.26266184403824067
+    },
+    "usps_matched_s29": {
+      "sha256": "2ef4528c885fc157c9790bfb133c034ab01f0f5bfed65f86a9bece06560237f8",
+      "epochs": 16,
+      "final_loss": 0.2603633693830579
+    },
+    "usps_clean_s43": {
+      "sha256": "1a584cebe46810f23550c3644fa51c5f795fc7c20bea3f5907f0804835cd19e3",
+      "epochs": 16,
+      "final_loss": 0.10587586311462763
+    },
+    "usps_pooled_s43": {
+      "sha256": "87bda6a6bb49c6f39a846299ffd734d883a86ba744445c844aaa74c5a4c57d99",
+      "epochs": 16,
+      "final_loss": 0.27247724479452406
+    },
+    "usps_matched_s43": {
+      "sha256": "69e90f0f76822728669b61d176eb62120d5885fea1879b3c1f0239197ae561ea",
+      "epochs": 16,
+      "final_loss": 0.25496940523847894
+    }
+  },
+  "elapsed_sum_seconds": 62.317228799999995,
+  "repeat_USPS_seed17_all_arms": "bit-identical model tensors and training CSV for every epoch"
+}

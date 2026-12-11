@@ -1,0 +1,154 @@
+{
+  "python": "3.9.13",
+  "numpy": "1.26.4",
+  "scipy": "1.13.1",
+  "torch": "2.8.0+cu128",
+  "device": "cpu",
+  "threads": 2,
+  "usps": {
+    "evaluation_n": 1495,
+    "calibration_n": 512,
+    "train_n": 7291,
+    "overlapping_ids": 0,
+    "exact_image_overlap": {
+      "evaluation_images_equal_to_any_train": 0,
+      "calibration_images_equal_to_any_train": 0,
+      "evaluation_images_equal_to_any_calibration": 0
+    },
+    "predictions_file_sha256": "348e00818cd6104aa477269c337d342561515363e5d4c35dddd4e9855a899f1b",
+    "seeds": [
+      {
+        "seed": 17,
+        "clean_checkpoint_sha256": "645d1a700eee1f65cf2aa1c233bdc5a9e016f2da0ae3fad3ba8a77db3044c4f6",
+        "raw": {
+          "correct": 870,
+          "disagreements": 0,
+          "min_top2_logit_margin": 0.0003192424774169922,
+          "mismatches": []
+        },
+        "dct_noise": {
+          "correct": 1389,
+          "disagreements": 0,
+          "min_top2_logit_margin": 0.00899052619934082,
+          "mismatches": []
+        }
+      },
+      {
+        "seed": 29,
+        "clean_checkpoint_sha256": "2a5978b7d6826d54bdb1ab45609ae8549a78f9f25da4a9800a3db7cc926b4b6f",
+        "raw": {
+          "correct": 866,
+          "disagreements": 0,
+          "min_top2_logit_margin": 0.0009722709655761719,
+          "mismatches": []
+        },
+        "dct_noise": {
+          "correct": 1390,
+          "disagreements": 0,
+          "min_top2_logit_margin": 0.00020360946655273438,
+          "mismatches": []
+        }
+      },
+      {
+        "seed": 43,
+        "clean_checkpoint_sha256": "1a584cebe46810f23550c3644fa51c5f795fc7c20bea3f5907f0804835cd19e3",
+        "raw": {
+          "correct": 1028,
+          "disagreements": 0,
+          "min_top2_logit_margin": 0.0004954338073730469,
+          "mismatches": []
+        },
+        "dct_noise": {
+          "correct": 1394,
+          "disagreements": 0,
+          "min_top2_logit_margin": 0.008759498596191406,
+          "mismatches": []
+        }
+      }
+    ],
+    "raw_accuracy_pct": 61.62764771460424,
+    "corrected_accuracy_pct": 93.04347826086956,
+    "gain_pp": 31.415830546265322,
+    "paired_ci95_pp": [
+      29.14158305462653,
+      33.734671125975474
+    ]
+  },
+  "mnist": {
+    "evaluation_n": 9488,
+    "calibration_n": 512,
+    "train_n": 60000,
+    "overlapping_ids": 0,
+    "exact_image_overlap": {
+      "evaluation_images_equal_to_any_train": 0,
+      "calibration_images_equal_to_any_train": 0,
+      "evaluation_images_equal_to_any_calibration": 0
+    },
+    "predictions_file_sha256": "4039fc43a6cdcc928468c31830ccba4df8f5f1960da8ca7109124108f6b88692",
+    "seeds": [
+      {
+        "seed": 17,
+        "clean_checkpoint_sha256": "9735921b8b5d59e233bca6a5b7864160e573afe97838f2ede4285a8be1a7a6fc",
+        "raw": {
+          "correct": 2620,
+          "disagreements": 0,
+          "min_top2_logit_margin": 5.233287811279297e-05,
+          "mismatches": []
+        },
+        "dct_noise": {
+          "correct": 8099,
+          "disagreements": 0,
+          "min_top2_logit_margin": 0.0002684593200683594,
+          "mismatches": []
+        }
+      },
+      {
+        "seed": 29,
+        "clean_checkpoint_sha256": "f42985c26b7f762f6cb44b47f4a91ebf85f79c1c0e1185b3b3af3fd0e1b748f5",
+        "raw": {
+          "correct": 980,
+          "disagreements": 0,
+          "min_top2_logit_margin": 0.0006031990051269531,
+          "mismatches": []
+        },
+        "dct_noise": {
+          "correct": 8431,
+          "disagreements": 0,
+          "min_top2_logit_margin": 0.0015265941619873047,
+          "mismatches": []
+        }
+      },
+      {
+        "seed": 43,
+        "clean_checkpoint_sha256": "f9f85a68319691b83bda638b96a2f71c442408459e9d8218ef1db43b960f5b5d",
+        "raw": {
+          "correct": 2884,
+          "disagreements": 0,
+          "min_top2_logit_margin": 0.0003733634948730469,
+          "mismatches": []
+        },
+        "dct_noise": {
+          "correct": 7921,
+          "disagreements": 0,
+          "min_top2_logit_margin": 0.0004929304122924805,
+          "mismatches": []
+        }
+      }
+    ],
+    "raw_accuracy_pct": 22.779651489600898,
+    "corrected_accuracy_pct": 85.90148960089938,
+    "gain_pp": 63.12183811129848,
+    "paired_ci95_pp": [
+      62.264614952220356,
+      63.982574480044974
+    ]
+  },
+  "scope": {
+    "treatment": "Reflective heat at 0.15 times native side length, Q8 output, known bit depth, hidden width.",
+    "source_reference": "Uncentered cosine power from all official training images, ignoring labels.",
+    "target_reference": "Uncentered cosine power from exactly 512 held-out unlabeled calibration images.",
+    "test": "Each frozen clean CNN receives both observed and restored versions of each remaining test ID.",
+    "interval": "Paired evaluation-image bootstrap, 10000 samples, RNG 5617, three seeds averaged per image.",
+    "interpretation": "Estimates condition on these three checkpoints and this calibration sample. Comparison is against the uncorrected clean CNN."
+  }
+}

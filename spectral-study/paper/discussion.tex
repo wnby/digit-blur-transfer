@@ -1,0 +1,16 @@
+\section{Discussion}
+\paragraph{What does a recovered decision establish?}
+The raw and corrected inputs contain exactly the same observed query and the same classifier weights. The correction uses an additional, independent pool of unlabeled images and a clean-source statistic. A positive gain shows that the raw classifier underused evidence available under this calibration protocol. It cannot identify the fraction of character information destroyed by blur. In exact arithmetic the finite heat operator has positive eigenvalues; even extreme attenuation need not make a noiseless transform noninvertible. Quantization, finite precision and gain limits all change practical recoverability.
+
+\paragraph{How strong is the training alternative?}
+\input{budget}
+
+\paragraph{Does it matter where blur enters?}
+Real acquisition need not blur the grid used by a classifier. On OptDigits \citep{optdigits}, we matched all 5,620 published $8\times8$ examples to their $32\times32$ source bitmaps by exact block averaging. With a clean logistic classifier at $r=.15$, calibration reached 94.32\% if blur occurred on the original grid before pooling and 95.41\% if it occurred after pooling. Both outputs were rounded to eight bits \emph{after} the common readout. At $r=.20$, the accuracies separated to 87.00\% and 91.98\%. Moving blur before versus after the same fourfold spatial pooling therefore changes accuracy at a fixed nominal fractional width. This check uses digital archive bitmaps; it does not represent the optics of a particular camera.
+
+\paragraph{Limits.}
+All three main benchmarks consist of isolated grayscale characters with a simulation-defined, spatially invariant blur. The KMNIST test changes the script and shapes while preserving that image-formation model. Content shifts can change clean power independently of blur. In particular, a focus neighborhood may preferentially include certain characters, violating the common-power assumption used in deriving the filter. The analysis conditions on one 512-image pool per benchmark; its intervals do not include sampling a different acquisition session. A useful next test would pair multiple physical captures of the same document with an independently collected, unpaired calibration batch from each device.
+
+\balance
+\section{Conclusion}
+At a single blur width, unpaired spectral calibration recovered tens of accuracy points for two frozen digit classifiers. The same estimator failed on strongly blurred queries when its calibration set pooled very different widths. Selecting examples by focus improved accuracy by 13.75 points on a previously unevaluated Japanese character benchmark, while selecting a smaller neighborhood within an already homogeneous condition slightly reduced accuracy on average. On these simulated character benchmarks, the choice of calibration examples matters most when the acquisition conditions vary within the pool.

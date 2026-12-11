@@ -1,0 +1,26 @@
+{
+  "17": {
+    "file": "kmnist_clean_s17.pt",
+    "sha256": "8be887cfb701c27bde276ad0c763f36104beaf2e43a03931f0cdcad9130aa9e9",
+    "initial_weights_sha256": "b72e13d9981dd52a6793e1d3ce38f27352498deb242789d37829b9486e215316",
+    "elapsed_seconds": 13.8000221,
+    "final_training_accuracy": 0.9572833333333334,
+    "final_training_loss": 0.14413663736979165
+  },
+  "29": {
+    "file": "kmnist_clean_s29.pt",
+    "sha256": "c4144dc877262b4dd39d69b2eebf6342c4831ba042d3aba4198f1181dd1503de",
+    "initial_weights_sha256": "54086172cdc21ab7084a2e1f22852c7c5e33fff6e8b3ef82be7184b5418d897c",
+    "elapsed_seconds": 13.055185999999999,
+    "final_training_accuracy": 0.9498166666666666,
+    "final_training_loss": 0.16762194010416667
+  },
+  "43": {
+    "file": "kmnist_clean_s43.pt",
+    "sha256": "c4ac48fd87bae57acb7afcbad9b2339a5908409fadf425eab3feb012ceff21b7",
+    "initial_weights_sha256": "66caed1b028bc90caa5c9db577dd304e1046ad2222053d860d1917b043685fb9",
+    "elapsed_seconds": 12.992349099999998,
+    "final_training_accuracy": 0.9580333333333333,
+    "final_training_loss": 0.14313269856770833
+  }
+}

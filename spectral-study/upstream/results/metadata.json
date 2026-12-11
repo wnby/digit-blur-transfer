@@ -1,0 +1,25 @@
+{
+  "protocol_commit": "ac01f832ba48b98970aa2fcae6c04174ff4e226a",
+  "archive_sha256": "0d7b054fea010270e9b3f06411c654c5e59547732ad626381980baffe0a23fb0",
+  "train_n": 3823,
+  "test_n": 1797,
+  "calibration_n": 512,
+  "evaluation_n": 1285,
+  "split_seed": 20261212,
+  "model": {
+    "solver": "lbfgs",
+    "C": 1,
+    "tolerance": 0.0001,
+    "max_iter": 1000,
+    "actual_iterations": 78
+  },
+  "calibration_rows_sha256_int64_le": "2d86e46f84aec10a6c551132ab9502b8f3072888cbb8cac6eea2105175a961ab",
+  "evaluation_rows_sha256_int64_le": "cdb52c04047eacde78487ef0885cbba53c4cd6e044c6f13b491633d951d0b17e",
+  "predictions_csv_sha256": "9e5cf2726bd0939743039fb30360334545b4374becbf1f0e24bbf0092f703d76",
+  "summary_csv_sha256": "6fe907edded8fff7f3121a9bb9483d541c034c9b5d49ee9d01d7db4c36b0da06",
+  "python": "3.12.4",
+  "numpy": "2.2.6",
+  "scipy": "1.15.3",
+  "scikit_learn": "1.6.1",
+  "threads": 1
+}

@@ -1,0 +1,4 @@
+*.csv -text
+*.npz -text
+*.pt -text
+*.pdf -text

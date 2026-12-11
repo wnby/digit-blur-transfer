@@ -1,0 +1,7 @@
+# Exploratory check of the quantization assumption
+
+Defined before this analysis and without consulting the classification scores. It uses only the official training splits on MNIST and USPS, with no labels used. On each dataset, permute the training row indices with NumPy `default_rng(741)`. The first 512 rows supply target calibration moments, the next 1,024 supply the diagnostic images, and all remaining rows supply clean source reference moments. Use the existing reflected Gaussian heat implementation at relative width 0.15.
+
+For bit depths 8 and 4, form the quantization residual as rounded blur minus floating-point blur of each of the 1,024 diagnostic images. Compute its mean squared orthonormal DCT-II coefficient in each of three prespecified radial bands. The mode radius is sqrt(k²+j²)/(sqrt(2) (L−1)); the three equal-width intervals are [0,1/3), [1/3,2/3) and [2/3,1], including DC in the first band. Divide each band’s average coefficient power by the nominal variance 1/(12 (2^b−1)²). Also report the corresponding overall ratio and number of modes by band.
+
+Report pooled pixel RMSE to the original images after raw input, plain DCT matching, DCT matching with nominal noise subtraction, and known-kernel Wiener correction, all using the paper's gain cap and output clipping. Count zero and capped gain modes for each filter. Image restorations and all noise residuals are measured on the 1,024 disjoint diagnostic rows. No classifier is fit or scored. This diagnostic checks a mechanism assumption and does not contribute a primary endpoint.

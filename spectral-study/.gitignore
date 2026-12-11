@@ -1,0 +1,12 @@
+__pycache__/
+cache/
+extension/cache/
+runs/long_checkpoints/
+*.pyc
+paper/*.aux
+paper/*.log
+paper/*.blg
+paper/*.bbl
+paper/*.out
+paper/*.fls
+paper/*.fdb_latexmk

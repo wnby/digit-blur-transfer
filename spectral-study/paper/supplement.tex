@@ -1,0 +1,117 @@
+\onecolumn
+\setlength{\intextsep}{6pt plus 1pt minus 1pt}
+\section{Full corruption grid}
+\label{app:grid}
+Table~\ref{tab:all} gives every stage-one reflection condition on both test sets. Each number is the mean of the three trained CNN accuracies. Raw, pixel, Fourier, cosine and known-kernel filters all use the same clean-trained networks. FFT and DCT label ordinary power matching. A plus sign denotes compensation for nominal quantization noise. Pooled and matched denote separately trained networks. Float is the unrounded float32 condition. For the full-resolution values, individual seeds and paired outcomes, see the \href{https://github.com/wnby/digit-blur-transfer/tree/main/spectral-study}{archived predictions and score tables}.
+
+\begin{table}[h!]
+\centering\small
+\caption{Stage-one top-1 accuracy (\%). The matched arm is trained at $r=.15$, Q8. The known-kernel arm receives the true width and response.}
+\label{tab:all}
+\setlength{\tabcolsep}{5.4pt}
+\begin{tabular}{llrrrrrrrrrr}
+\toprule
+Dataset & Precision & $r$ & Raw & Pixel & FFT & FFT+ & DCT & DCT+ & Known & Pooled & Matched\\
+\midrule
+\tablerows{grid}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Boundary and calibration controls.}
+\input{tables/additional}
+
+\clearpage
+\section{Conditioning on focus and model seed}
+Table~\ref{tab:mix} reports every operating width in the balanced mixed stream. Each query belongs to exactly one width. In the known-group column, both the calibration and evaluation widths are supplied. The purity column is the mean percentage of selected neighbors that actually share the query's width. The approximate size of each true-width group in the 512-image pool is 102 or 103.
+
+\begin{table}[h!]
+\centering\small
+\caption{Stage-two mixed-stream accuracy and neighborhood purity (\%). Results on MNIST and USPS are exploratory; KMNIST supplied the prospective local-versus-global test.}
+\label{tab:mix}
+\begin{tabular}{llr rrrrrr}
+\toprule
+Dataset & $r$ & Query count & Raw & Global 512 & Fixed 64 & Local 64 & Known group & Purity\\
+\midrule
+\tablerows{local}
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{table}[h!]
+\centering\small
+\caption{Effects of model initialization. Fixed and lost count the baseline errors corrected and baseline successes lost for a given fit. The first six rows use raw input as baseline; the final three use the global mixed-pool filter.}
+\label{tab:seeds}
+\begin{tabular}{lrrrrrr}
+\toprule
+Dataset & Seed & Baseline correct & New correct & Fixed & Lost & Gain (pp)\\
+\midrule
+\tablerows{seeds}
+\bottomrule
+\end{tabular}
+\end{table}
+\paragraph{A homogeneous pool.}
+\input{tables/homogeneous}
+
+\begin{center}\small
+\begin{tabular}{lrrrrr}
+\toprule
+Dataset & First 64 & Eight-block mean & Block min. & Block max. & Local 64\\
+\midrule
+MNIST & 85.70 & 85.46 & 84.01 & 86.46 & 83.29\\
+USPS & 92.98 & 92.98 & 92.87 & 93.18 & 89.72\\
+KMNIST & 75.84 & 75.84 & 75.19 & 76.59 & 75.11\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\clearpage
+\section{Acquisition order, residuals and reproducibility}
+\begin{table}[h!]
+\centering\small
+\caption{All OptDigits results (accuracy in \%). The same 1,285 held-out digits are evaluated throughout, and output rounding occurs after the $8\times8$ readout in both arms.}
+\begin{tabular}{r rrrr rrrr}
+\toprule
+&\multicolumn{4}{c}{Blur before pooling}&\multicolumn{4}{c}{Blur after pooling}\\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+$r$ & Raw & Pixel & DCT & DCT+ & Raw & Pixel & DCT & DCT+\\
+\midrule
+\tablerows{upstream}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{What the rounding diagnostic measures.}
+An independent permutation of the training split (seed 741) assigned 512 rows to calibration, 1,024 to diagnostics and the remainder to source power estimation. No class labels were used. The low, middle and high bands split the normalized radius $\sqrt{k^2+j^2}/[\sqrt{2}(m-1)]$ into thirds. Table~\ref{tab:noise} reports squared residual power divided by $v$ and pixel RMSE under identical gain caps and clipping.
+\begin{table}[h!]
+\centering\small
+\caption{Spectral power of the rounding residual and reconstruction RMSE at $r=.15$. An empirical power ratio of one matches the nominal per-mode rounding variance.}
+\label{tab:noise}
+\begin{tabular}{lr rrr rrrr}
+\toprule
+&&\multicolumn{3}{c}{Residual power / $v$}&\multicolumn{4}{c}{Reconstruction RMSE}\\
+\cmidrule(lr){3-5}\cmidrule(lr){6-9}
+Dataset & Bits & Low & Middle & High & Raw & DCT & DCT+ & Known\\
+\midrule
+\tablerows{noise}
+\bottomrule
+\end{tabular}
+\end{table}
+\input{crossmoment}
+
+\begin{table}[h!]
+\centering\small
+\caption{Training budget comparison at the stage-one primary condition. Each row averages three fits per arm; the optimizer schedule spans the full budget.}
+\begin{tabular}{lrrrrrr}
+\toprule
+Dataset & Epochs & Updates per fit & Raw clean CNN & Calibrated clean CNN & Pooled CNN & Matched CNN\\
+\midrule
+MNIST & 8 & 1,880 & 22.78 & 85.90 & 84.49 & 86.60\\
+MNIST & 32 & 7,520 & 20.85 & 84.78 & 90.68 & 92.38\\
+USPS & 16 & 464 & 61.63 & 93.04 & 87.02 & 88.14\\
+USPS & 64 & 1,856 & 57.24 & 95.27 & 91.37 & 92.69\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Computational details.}
+CNNs used $3\times3$ stride-one convolutions with one-cell padding and $2\times2$ max pooling. Training used one RTX 5060 (8 GB), PyTorch 2.8.0, CUDA 12.8, deterministic updates and no TF32. Repeating all three USPS arms at seed 17 reproduced every final tensor and epoch log. Logistic fits used multinomial loss, $C=1$, L-BFGS, tolerance $10^{-4}$ and at most 1,000 iterations. A CPU audit reproduced all stage-one primary predictions using a matrix exponential and an explicit cosine basis. Code, split indices, weights and per-image predictions accompany the paper.
